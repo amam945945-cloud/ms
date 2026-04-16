@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراقب أجواء تبوك | مسلم</title>
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --accent: #fdbb2d;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: var(--white);
+        }
+        .weather-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            width: 380px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        select, input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+        }
+        button {
+            background-color: var(--accent);
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { transform: scale(1.05); }
+        .log {
+            margin-top: 20px;
+            text-align: right;
+            max-height: 150px;
+            overflow-y: auto;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="weather-card">
+    <h2>مراقب أجواء تبوك 🌧️</h2>
+    <p id="dateText"></p>
+    
+    <label>اختر حالة الجو الآن:</label>
+    <select id="weatherStatus">
+        <option value="sunny">مشمش / صافي</option>
+        <option value="rainy">أمطار خير وبركة</option>
+        <option value="windy">رياح قوية</option>
+        <option value="cloudy">غائم جزئياً</option>
+    </select>
+
+    <button onclick="addLog()">تسجيل الحالة وتحليلها</button>
+
+    <div id="advice" style="margin-top: 15px; color: var(--accent); font-weight: bold;"></div>
+
+    <div class="log" id="logContainer">
+        <strong>سجل الحالات:</strong>
+        <div id="logContent"></div>
+    </div>
+</div>
+
+<script>
+    // تحديث التاريخ
+    document.getElementById('dateText').innerText = new Date().toLocaleDateString('ar-SA');
+
+    function addLog() {
+        const status = document.getElementById('weatherStatus').value;
+        const adviceDiv = document.getElementById('advice');
+        const logContent = document.getElementById('logContent');
+        
+        let advice = "";
+        if(status === "rainy") advice = "💡 نصيحة IT: تأكد من ثبات التيار الكهربائي واستقرار الشبكة.";
+        else if(status === "windy") advice = "💡 نصيحة IT: ابعد الأجهزة عن النوافذ المفتوحة لتجنب الغبار.";
+        else advice = "💡 الأجواء مستقرة.. وقت مثالي لتعلم لغات برمجة جديدة!";
+
+        adviceDiv.innerText = advice;
+
+        // إضافة للسجل
+        const time = new Date().toLocaleTimeString('ar-SA');
+        const statusText = document.getElementById('weatherStatus').options[document.getElementById('weatherStatus').selectedIndex].text;
+        logContent.innerHTML = `<div>📍 ${time} - ${statusText}</div>` + logContent.innerHTML;
+    }
+</script>
+
+</body>
+</html>
